@@ -1,0 +1,12 @@
+# 固件 / 镜像 / 转储：一律不入库（版权 + 体积）
+*.APP
+*.zip
+boot*.img
+Image*
+kernel*
+vmlinux*
+syms*
+!tools/*.sh
+*.log
+*.elf
+work/
