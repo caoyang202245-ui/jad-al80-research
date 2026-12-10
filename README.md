@@ -87,6 +87,10 @@ adb shell /data/local/tmp/e --verify-all -l /data/local/tmp/e.log
 - ❌ 内核镜像 / 符号表转储（56 MB / 12 MB）——用 `tools/` 里的脚本自己生成，校验用 sha256
 - ❌ 任何设备序列号、账号、内网地址（已清理）
 
+## 上游对接（新）
+
+上游 `ghostlock-app` 已改名 [LSPosed/LSPrivilege](https://github.com/LSPosed/LSPrivilege) 并改为 profile 驱动，其 middleware 里有一条 **`multicast_waiter`——不需要 RT 的载体**，正是本仓库卡点的可能解法。用上游 extractor 跑过本机镜像的结果、缺口和计划见 [docs/06](docs/06-upstream-integration.md)。
+
 ## 上游与致谢
 
 - [YuKongA/ghostlock-app](https://github.com/YuKongA/ghostlock-app) — `CVE-2026-43499` 的 exploit 主体与 target 目录约定
