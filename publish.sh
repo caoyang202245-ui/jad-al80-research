@@ -3,7 +3,7 @@
 set -euo pipefail
 
 REPO="${1:-jad-al80-research}"
-OWNER="${2:-heihei64}"
+OWNER="${2:-$(gh api user -q .login)}"
 
 cd "$(dirname "$0")"
 

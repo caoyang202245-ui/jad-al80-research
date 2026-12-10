@@ -2,6 +2,8 @@
 
 **一句话**：内核 `5.4.86-qgki-g25655b54fb05-dirty` 上的 `CVE-2026-43499`（`rt_mutex` waiter UAF）本身**还在**，target 偏移也**全部对得上**，卡点只有一个——**抢那个 50µs 窗口需要 `SCHED_FIFO/99`，而 shell 域拿不到 `CAP_SYS_NICE`**。
 
+> English summary: [README.en.md](README.en.md)
+
 本仓库的目的不是发工具，是把已经验证过的事实、踩死的路、和缺的那一块摊开，让有对应条件的人能直接接手，不用重踩。
 
 ## 状态
