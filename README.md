@@ -81,10 +81,23 @@ adb push exploit /data/local/tmp/e && adb shell chmod 755 /data/local/tmp/e
 adb shell /data/local/tmp/e --verify-all -l /data/local/tmp/e.log
 ```
 
+## 二进制固件：[Releases](../../releases/tag/fw-4.2.0.211)
+
+内核镜像和符号表**不进 git 历史**（单文件 100 MiB 硬限 + 会永久撑大每次 clone），改放 Release 资产，共 575 MiB：
+
+| 文件 | 大小 | 说明 |
+|---|---|---|
+| `Image_211` | 53.6 MiB | **4.2.0.211 内核**，从设备 boot 分区直接读出 |
+| `Image_183` / `al00_kernel.Image` | 53.6 MiB | 4.2.0.183（AL80 / AL00 麒麟版） |
+| `vmlinux_211.elf` / `_183.elf` / `al00_kernel.elf` | 66.2 MiB | `vmlinux-to-elf` 还原，含符号 |
+| `syms_211.txt` / `syms_183.txt` | 11.6 MiB | `nm -n` 导出，219k 行 |
+| `boot.img` / `boot_183.img` | 96 MiB | 包内 boot 分区，**Huawei 封装**：`ANDROID!` 在偏移 938,598，直接用会被判成非法 boot image |
+
+每个文件的 sha256 见该 release 的说明页。下载后先校验，再跑 `tools/check_target.py`。
+
 ## 本仓库不含什么
 
-- ❌ 固件包（`UPDATE.APP` 6.9 GB，华为版权）——只给 md5/sha256 和提取脚本
-- ❌ 内核镜像 / 符号表转储（56 MB / 12 MB）——用 `tools/` 里的脚本自己生成，校验用 sha256
+- ❌ 固件整包（`UPDATE.APP` 6.8 GiB、`update_full_base.zip` 5.3 GiB，华为版权）——超过 Release 2 GiB 单文件上限，只给 md5/sha256 和提取脚本
 - ❌ 任何设备序列号、账号、内网地址（已清理）
 
 ## 上游对接（新）

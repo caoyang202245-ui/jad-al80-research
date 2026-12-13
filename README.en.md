@@ -73,9 +73,13 @@ Still untested and cheap: **SD-card `dload` local version check** (independent o
 2. **A non-race, deterministic primitive alive in 5.4.86** — anything fixed after 2026-09-21. Current best candidate: `CVE-2026-98432` (`ireq_opt` UAF, kmalloc-96 spray, built-in KASLR leak, fully reachable from `shell`). See [docs/05](docs/05-next-candidates.md).
 3. **Someone to reproduce `--verify-all`** on any JAD-AL80 / `.211` — no root needed; panic only reboots.
 
+## Binary artifacts: [Releases](../../releases/tag/fw-4.2.0.211)
+
+Kernel images and symbol tables are **kept out of git history** (100 MiB per-file hard limit, and 575 MiB of binaries would bloat every clone forever). They ship as release assets instead: `Image_211`, `Image_183`, `al00_kernel.Image`, matching `vmlinux_*.elf` and `syms_*.txt`, plus `boot.img` / `boot_183.img` (Huawei-wrapped — `ANDROID!` sits at offset 938,598, so feed it the sliced view, not the raw file). sha256 per file is on the release page.
+
 ## Nothing copyrighted is redistributed
 
-No firmware (`UPDATE.APP`), no boot image, no symbol dumps. `tools/pull-kernel-image.sh` regenerates them from your own device; sha256 values are in [docs/01](docs/01-kernel-image.md) for self-check.
+No full firmware (`UPDATE.APP` 6.8 GiB / `update_full_base.zip` 5.3 GiB) — those exceed the 2 GiB release-asset limit and are vendor property. Only artifacts extracted by the device owner from their own device and their own purchased firmware package are published, for interoperability research.
 
 ## Credits
 
